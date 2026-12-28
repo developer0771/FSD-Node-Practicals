@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student GraphQL API</title>
+</head>
+<body>
+  <h1>Student GraphQL API</h1>
+  <p>Edit the query below or <a href="/graphql">open GraphiQL</a> to explore the schema.</p>
+  <label for="query">Query</label><br>
+  <textarea id="query" rows="7" cols="32">{
+  hello
+  student(id: "1") {
+    name
+    branch
+  }
+}</textarea><br>
+  <button id="run">Run query</button>
+  <pre id="result" aria-live="polite"></pre>
+  <script>
+    const result = document.getElementById("result");
+    document.getElementById("run").onclick = async () => {
+      const query = document.getElementById("query").value;
+      try {
+        const response = await fetch("/graphql", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+        result.textContent = JSON.stringify(await response.json(), null, 2);
+      } catch (error) {
+        result.textContent = error.message;
+      }
+    };
+  </script>
+</body>
+</html>

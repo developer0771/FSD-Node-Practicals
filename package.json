@@ -1,0 +1,15 @@
+{
+  "name": "fsd-node-practicals",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node start.js",
+    "html": "node express-fs/server.js",
+    "graphql": "node graphql-api/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-graphql": "^0.12.0",
+    "graphql": "^15.11.0"
+  }
+}
